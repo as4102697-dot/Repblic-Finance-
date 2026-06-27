@@ -1,0 +1,24 @@
+# ══════════════════════════════════════════
+#   FINANCE REPUBLIC — NETLIFY CONFIG
+# ══════════════════════════════════════════
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Redirect all /api/* calls to Netlify functions
+[[redirects]]
+  from = "/api/wsw"
+  to = "/.netlify/functions/wsw"
+  status = 200
+
+# Cache static assets
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

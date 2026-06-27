@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Finance Republic</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link">Feed</a>
+        <a href="about.html" class="nav-link active">About</a>
+      </nav>
+    </div>
+    <div class="header-center">
+      <div class="date-badge" id="current-date"></div>
+    </div>
+    <div class="header-right"></div>
+  </div>
+</header>
+
+<main class="about-main">
+  <div class="about-inner">
+    <h1>About Finance Republic</h1>
+    <p class="about-lead">Finance Republic is a personal intelligence aggregator for Indian financial markets — curating signal from news, research reports, Telegram channels, academic papers, YouTube, and Twitter into a single, distraction-free feed.</p>
+
+    <h2>What it covers</h2>
+    <ul>
+      <li><strong>News</strong> — Real-time headlines from Indian financial media: ET Markets, Moneycontrol, Mint, Business Standard, and more.</li>
+      <li><strong>Telegram</strong> — Curated posts from high-signal research channels covering equities, macro, and sector themes.</li>
+      <li><strong>Reports</strong> — Broker notes, IPO filings, and sector reports from Indian and global research houses.</li>
+      <li><strong>Papers</strong> — Academic and working papers on Indian markets, macro policy, and corporate finance.</li>
+      <li><strong>YouTube</strong> — Curated videos from reputable Indian finance educators and institutional channels.</li>
+      <li><strong>Twitter / X</strong> — High-signal tweets filtered from the Indian investment community.</li>
+      <li><strong>Companies</strong> — BSE/NSE filings aggregated via Tipsheet.</li>
+    </ul>
+
+    <h2>Who Said What</h2>
+    <p>The <em>Who Said What</em> panel is an AI-powered synthesis tool. Ask it about any Indian stock, sector, or macro theme and it will synthesize analyst commentary, flag key signals, and surface variant perspectives — powered by Claude (Anthropic).</p>
+
+    <h2>Built by</h2>
+    <p>This site is a personal research tool and portfolio project. All content is sourced from publicly available feeds and attributed to original publishers. No ads, ever.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav>
+      <a href="index.html">Feed</a>
+      <a href="about.html">About</a>
+      <a href="mailto:your@email.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('current-date') && (document.getElementById('current-date').textContent =
+    new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Republic</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════ WHO SAID WHAT SIDEBAR ══════════════ -->
+<div id="wsw-overlay" class="wsw-overlay hidden"></div>
+<div id="wsw-panel" class="wsw-panel hidden">
+  <div class="wsw-header">
+    <span class="wsw-title">🗣 Who Said What</span>
+    <button id="wsw-close" class="wsw-close" title="Close">×</button>
+  </div>
+  <div class="wsw-model-row">
+    <label>Model:</label>
+    <span class="wsw-model-badge">claude-sonnet-4-6</span>
+  </div>
+  <div class="wsw-tabs">
+    <button class="wsw-tab active" data-tab="ideas">Ideas</button>
+    <button class="wsw-tab" data-tab="bookmarks">Bookmarks</button>
+  </div>
+  <div id="wsw-ideas" class="wsw-section active">
+    <div class="wsw-prompt-row">
+      <input id="wsw-topic-input" type="text" placeholder="e.g. Privi Speciality Chemicals, NBFC outlook..." />
+      <button id="wsw-generate-btn" class="wsw-generate-btn">Ask</button>
+    </div>
+    <div id="wsw-output" class="wsw-output">
+      <p class="wsw-placeholder">Ask about any Indian stock, sector, or macro theme. Claude will synthesize analyst views and key signals.</p>
+    </div>
+  </div>
+  <div id="wsw-bookmarks" class="wsw-section hidden">
+    <div id="bookmarks-list" class="bookmarks-list">
+      <p class="wsw-placeholder">No bookmarks yet. Click the bookmark icon on any article to save it.</p>
+    </div>
+    <div class="bookmarks-actions hidden" id="bookmarks-actions">
+      <button onclick="copyBookmarks()">📋 Copy All</button>
+      <button onclick="clearBookmarks()">🗑 Clear All</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <nav class="header-nav">
+        <a href="index.html" class="nav-link active">Feed</a>
+        <a href="about.html" class="nav-link">About</a>
+      </nav>
+    </div>
+    <div class="header-center">
+      <div class="date-badge" id="current-date"></div>
+    </div>
+    <div class="header-right">
+      <button id="wsw-trigger" class="wsw-trigger-btn" title="Who Said What — AI Analyst">
+        🗣 Who Said What
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">Finance Republic</h1>
+    <p class="hero-tagline">Your republic of Indian financial intelligence</p>
+  </div>
+</section>
+
+<!-- ══════════════ MAIN TABS ══════════════ -->
+<div class="tabs-bar">
+  <button class="tab-btn active" data-tab="news">All</button>
+  <button class="tab-btn" data-tab="news">News <span class="tab-count" id="count-news">0</span></button>
+  <button class="tab-btn" data-tab="telegram">Telegram <span class="tab-count" id="count-telegram">0</span></button>
+  <button class="tab-btn" data-tab="reports">Reports <span class="tab-count" id="count-reports">0</span></button>
+  <button class="tab-btn" data-tab="papers">Papers <span class="tab-count" id="count-papers">0</span></button>
+  <button class="tab-btn" data-tab="youtube">YouTube <span class="tab-count" id="count-youtube">0</span></button>
+  <button class="tab-btn" data-tab="twitter">Twitter <span class="tab-count" id="count-twitter">0</span></button>
+  <button class="tab-btn" data-tab="companies">Companies <span class="tab-count" id="count-companies">0</span></button>
+</div>
+
+<!-- ══════════════ CONTENT AREA ══════════════ -->
+<main class="main-content">
+
+  <!-- TOOLBAR: search + filters + stats -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="text" id="search-input" class="search-input" placeholder="/ search articles..." />
+    </div>
+    <div class="toolbar-right">
+      <span class="update-time" id="update-time">Updated: --</span>
+    </div>
+  </div>
+
+  <!-- DESK FILTERS (News tab) -->
+  <div class="desk-filters" id="desk-filters">
+    <button class="desk-btn active" data-desk="all">All</button>
+    <button class="desk-btn" data-desk="india">India Desk</button>
+    <button class="desk-btn" data-desk="world">World Desk</button>
+    <button class="desk-btn" data-desk="indie">Indie Voices</button>
+    <button class="desk-btn" data-desk="official">Official Channels</button>
+  </div>
+
+  <!-- PUBLISHER FILTER -->
+  <div class="publisher-bar" id="publisher-bar">
+    <span class="publisher-label">All publishers ▼</span>
+    <span class="publisher-count" id="article-stats"></span>
+  </div>
+
+  <!-- FEED -->
+  <div id="feed" class="feed"></div>
+
+  <!-- EMPTY STATE -->
+  <div id="empty-state" class="empty-state hidden">
+    <p>No results match your search.</p>
+  </div>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav>
+      <a href="index.html">Feed</a>
+      <a href="about.html">About</a>
+      <a href="mailto:your@email.com">Contact</a>
+    </nav>
+    <p class="footer-hint"><kbd>H</kbd> home · <kbd>1</kbd>–<kbd>7</kbd> tabs · <kbd>J</kbd> <kbd>K</kbd> navigate · <kbd>/</kbd> search</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
